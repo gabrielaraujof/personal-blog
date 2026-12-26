@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import PostList from '../components/PostList.astro';
+import WorkList from '../components/WorkList.astro';
+import { currentPosts } from '../posts';
+import { paths, site, ui, type Lang } from '../site';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const copy = {
+  en: {
+    headline: 'I help engineering teams adopt generative AI.',
+    intro:
+      'I’m Gabriel Araujo, a software developer. I help teams put spec-driven development into practice, and I have taught generative AI to three classes of an MBA for DevOps.',
+    all: 'All articles',
+    moreWork: 'More about my work',
+  },
+  pt: {
+    headline: 'Ajudo times de engenharia a adotar IA generativa.',
+    intro:
+      'Sou Gabriel Araujo, desenvolvedor de software. Ajudo times a colocar em prática o desenvolvimento orientado por especificações, e já dei aulas de IA generativa para três turmas de um MBA para DevOps.',
+    all: 'Todos os artigos',
+    moreWork: 'Mais sobre o meu trabalho',
+  },
+}[lang];
+const posts = (await currentPosts()).slice(0, 5);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: Astro.site?.href,
+  sameAs: [site.linkedin, site.github],
+  knowsAbout: ['Generative AI', 'Spec-driven development', 'Software engineering'],
+};
+---
+
+<Base title={site.name} description={copy.intro} lang={lang} alternates={paths.home} jsonLd={jsonLd}>
+  <div class="hero">
+    <h1>{copy.headline}</h1>
+    <p>{copy.intro}</p>
+  </div>
+  {
+    posts.length > 0 && (
+      <section class="row">
+        <h2>{t.writing}</h2>
+        <div>
+          <PostList posts={posts} />
+          <p class="more"><a href={paths.writing}>{copy.all}</a></p>
+        </div>
+      </section>
+    )
+  }
+  <section class="row">
+    <h2>{t.work}</h2>
+    <div>
+      <WorkList lang={lang} limit={2} />
+      <p class="more"><a href={paths.work[lang]}>{copy.moreWork}</a></p>
+    </div>
+  </section>
+  <Contact lang={lang} />
+</Base>

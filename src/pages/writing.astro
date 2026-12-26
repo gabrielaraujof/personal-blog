@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { archivedPosts, currentPosts } from '../posts';
+
+const posts = await currentPosts();
+const archive = await archivedPosts();
+const description = 'Articles about generative AI in software engineering.';
+---
+
+<Base title="Writing" description={description} lang="en" section="writing">
+  <div class="page-head">
+    <h1>Writing</h1>
+    <p>{description}</p>
+  </div>
+  <div class="offset">
+    {posts.length > 0 ? <PostList posts={posts} /> : <p>No articles published yet.</p>}
+  </div>
+  {
+    archive.length > 0 && (
+      <section class="row">
+        <h2>Archive</h2>
+        <div>
+          <p class="note">Older posts, in Portuguese.</p>
+          <PostList posts={archive} compact />
+        </div>
+      </section>
+    )
+  }
+</Base>

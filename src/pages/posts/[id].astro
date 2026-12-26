@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '../../styles/prose.css';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { allPosts, formatDate } from '../../posts';
+import { htmlLang, site } from '../../site';
+
+export async function getStaticPaths() {
+  return (await allPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, date, updated, lang, archived } = post.data;
+const { Content } = await render(post);
+const image = `/og/${post.id}.png`;
+const iso = (value: Date) => value.toISOString().slice(0, 10);
+const updatedLabel = lang === 'pt' ? 'Atualizado em' : 'Updated';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: iso(date),
+  ...(updated && { dateModified: iso(updated) }),
+  inLanguage: htmlLang[lang],
+  image: new URL(image, Astro.site).href,
+  author: { '@type': 'Person', name: site.name, url: Astro.site?.href },
+};
+---
+
+<Base {title} {description} {lang} {image} type="article" section={archived ? undefined : 'writing'} {jsonLd}>
+  <article>
+    <header class="post-head">
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <div class="meta">
+        <time datetime={iso(date)}>{formatDate(date, lang)}</time>
+        {updated && <span>{updatedLabel} <time datetime={iso(updated)}>{formatDate(updated, lang)}</time></span>}
+      </div>
+    </header>
+    {
+      archived && (
+        <p class="archived">
+          Este artigo é de {date.getUTCFullYear()} e faz parte do arquivo. Parte do conteúdo pode estar desatualizada.
+        </p>
+      )
+    }
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

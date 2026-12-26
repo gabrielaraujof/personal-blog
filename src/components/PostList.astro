@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../posts';
+import { htmlLang } from '../site';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  /** Smaller titles without descriptions, for the archive. */
+  compact?: boolean;
+}
+
+const { posts, compact = false } = Astro.props;
+---
+
+<ul class:list={['posts', { compact }]}>
+  {
+    posts.map(({ id, data }) => (
+      <li lang={htmlLang[data.lang]}>
+        <a href={`/posts/${id}/`}>{data.title}</a>
+        {!compact && <p>{data.description}</p>}
+        <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, data.lang)}</time>
+      </li>
+    ))
+  }
+</ul>
