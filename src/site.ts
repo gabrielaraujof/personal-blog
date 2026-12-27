@@ -46,8 +46,8 @@ export const work = {
       text: 'At the company I work for, I have helped several teams adopt spec-driven development. The team writes down what the software must do before an AI agent writes the code, so people and agents work from the same text.',
     },
     {
-      title: 'Generative AI for DevOps engineers',
-      text: 'I taught a 12-hour generative AI course to three classes of an MBA for DevOps.',
+      title: 'Classes and talks on generative AI',
+      text: 'I have taught generative AI, and I have given several talks on the subject.',
     },
     {
       title: 'University teaching',
@@ -60,8 +60,8 @@ export const work = {
       text: 'Na empresa em que trabalho, ajudei vários times a adotar o desenvolvimento orientado por especificações (SDD). O time descreve o que o software precisa fazer antes que um agente de IA escreva o código, e assim pessoas e agentes partem do mesmo texto.',
     },
     {
-      title: 'IA generativa para profissionais de DevOps',
-      text: 'Dei uma disciplina de 12 horas sobre IA generativa para três turmas de um MBA para DevOps.',
+      title: 'Aulas e palestras sobre IA generativa',
+      text: 'Já dei aulas de IA generativa e várias palestras sobre o assunto.',
     },
     {
       title: 'Ensino universitário',
