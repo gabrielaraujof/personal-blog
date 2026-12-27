@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "mkdir -p dist; { cat /etc/os-release; node -v; npm -v; ls node_modules | wc -l; npm run build; } > /tmp/b.txt 2>&1; mkdir -p dist; cp /tmp/b.txt dist/build-log.txt"
   publish = "dist"
 
 [build.environment]
