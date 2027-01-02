@@ -1,0 +1,17 @@
+---
+import { work, type Lang } from '../site';
+
+const { lang, level = 3, limit } = Astro.props as { lang: Lang; level?: 2 | 3; limit?: number };
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<div class="entries">
+  {
+    work[lang].slice(0, limit).map(({ title, text }) => (
+      <article>
+        <Heading>{title}</Heading>
+        <p>{text}</p>
+      </article>
+    ))
+  }
+</div>

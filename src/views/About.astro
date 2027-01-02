@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/photo.jpg';
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import { paths, site, ui, type Lang } from '../site';
+
+const { lang } = Astro.props as { lang: Lang };
+const copy = {
+  en: {
+    description: 'Software developer, former university teacher, now focused on generative AI.',
+    paragraphs: [
+      'I’m a software developer, and my focus today is generative AI: helping engineering teams adopt it, and teaching it.',
+      'I graduated in computer science from the Federal University of Sergipe in 2011, and did my master’s in computational intelligence there. I also taught at the university for almost two years. I love sharing what I know, but that was when I found out what really kept me up at night: solving problems with code.',
+      'So I moved into software development. I started with web APIs, went on to single-page and hybrid mobile apps, and then specialized in frontend development.',
+      'Teaching came back later, in classes and talks on generative AI.',
+      'Away from work, I read about space rockets, make things by hand, watch series and films, play video games and follow basketball.',
+    ],
+  },
+  pt: {
+    description: 'Desenvolvedor de software, ex-professor universitário, hoje com foco em IA generativa.',
+    paragraphs: [
+      'Sou desenvolvedor de software, e hoje meu foco é IA generativa: ajudo times de engenharia a adotá-la e dou aulas sobre o assunto.',
+      'Me formei em ciência da computação pela Universidade Federal de Sergipe em 2011. Lá também fiz mestrado em inteligência computacional e lecionei por quase dois anos. Adoro compartilhar conhecimento, mas foi nesse período que descobri o que realmente me mantinha acordado até tarde da noite: resolver problemas com linhas de código.',
+      'Então fui para o mercado de desenvolvimento de software. Comecei com APIs web, passei por SPAs e aplicativos móveis híbridos, e depois me especializei em frontend.',
+      'O ensino voltou mais tarde, em aulas e palestras sobre IA generativa.',
+      'Nas horas vagas, leio sobre foguetes espaciais, faço trabalhos manuais, vejo séries e filmes, jogo videogame e acompanho basquete.',
+    ],
+  },
+}[lang];
+---
+
+<Base title={ui[lang].about} description={copy.description} lang={lang} alternates={paths.about} section="about">
+  <div class="page-head">
+    <h1>{ui[lang].about}</h1>
+  </div>
+  <div class="row bio">
+    <Image src={photo} alt={site.name} width={160} height={160} loading="eager" />
+    <div class="text">{copy.paragraphs.map((text) => <p>{text}</p>)}</div>
+  </div>
+  <Contact lang={lang} />
+</Base>

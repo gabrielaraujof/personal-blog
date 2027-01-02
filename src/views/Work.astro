@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkList from '../components/WorkList.astro';
+import { paths, ui, type Lang } from '../site';
+
+const { lang } = Astro.props as { lang: Lang };
+const description = {
+  en: 'Helping teams adopt spec-driven development, and teaching generative AI.',
+  pt: 'Adoção de desenvolvimento orientado por especificações em times e ensino de IA generativa.',
+}[lang];
+---
+
+<Base title={ui[lang].work} description={description} lang={lang} alternates={paths.work} section="work">
+  <div class="page-head">
+    <h1>{ui[lang].work}</h1>
+    <p>{description}</p>
+  </div>
+  <div class="offset"><WorkList lang={lang} level={2} /></div>
+</Base>

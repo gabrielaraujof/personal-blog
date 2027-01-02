@@ -1,0 +1,105 @@
+---
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '../styles/global.css';
+import { htmlLang, paths, site, ui, type Lang } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  /** The same page in each language, when it exists in both. */
+  alternates?: Record<Lang, string>;
+  /** Which menu item this page belongs to. */
+  section?: 'writing' | 'work' | 'about';
+  image?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  lang,
+  alternates,
+  section,
+  image = '/og/site.png',
+  type = 'website',
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'pt' : 'en';
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(Astro.url.pathname);
+const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
+const nav = [
+  { key: 'writing', href: paths.writing, label: t.writing },
+  { key: 'work', href: paths.work[lang], label: t.work },
+  { key: 'about', href: paths.about[lang], label: t.about },
+];
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="en" href={absolute(alternates.en)} />
+          <link rel="alternate" hreflang="pt-BR" href={absolute(alternates.pt)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(alternates.en)} />
+        </>
+      )
+    }
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta property="og:image" content={absolute(image)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121419" media="(prefers-color-scheme: dark)" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <header class="site-header wrap">
+      <a class="brand" href={paths.home[lang]}>{site.name}</a>
+      <nav aria-label={t.nav}>
+        {
+          nav.map(({ key, href, label }) => (
+            <a href={href} aria-current={section === key ? 'true' : undefined}>
+              {label}
+            </a>
+          ))
+        }
+        <a class="lang" href={(alternates ?? paths.home)[other]} lang={htmlLang[other]} hreflang={htmlLang[other]}>
+          {t.otherLang}
+        </a>
+      </nav>
+    </header>
+    <main id="content" class="wrap" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <a href={`mailto:${site.email}`}>Email</a>
+      <a href={site.linkedin} rel="me">LinkedIn</a>
+      <a href={site.github} rel="me">GitHub</a>
+      <a href="/rss.xml">RSS</a>
+    </footer>
+  </body>
+</html>

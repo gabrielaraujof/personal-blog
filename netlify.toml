@@ -1,3 +1,54 @@
 [build]
-  publish = "public"
   command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.24.0"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Addresses from the previous version of the site.
+[[redirects]]
+  from = "/pages/about"
+  to = "/pt/sobre/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/contacts"
+  to = "/pt/sobre/#contato"
+  status = 301
+
+[[redirects]]
+  from = "/tags"
+  to = "/writing/"
+  status = 301
+
+[[redirects]]
+  from = "/tag/*"
+  to = "/writing/"
+  status = 301
+
+[[redirects]]
+  from = "/categories"
+  to = "/writing/"
+  status = 301
+
+[[redirects]]
+  from = "/category/*"
+  to = "/writing/"
+  status = 301
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.gabrielaraujo.dev/sitemap-index.xml
